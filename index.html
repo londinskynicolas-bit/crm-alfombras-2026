@@ -3,166 +3,233 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CRM Alfombras 2026</title>
+<title>Alfombras 2026 — Panel</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,sans-serif;background:#f5f5f3;color:#1a1a1a;min-height:100vh}
-:root{--bg:#fff;--bg2:#f5f5f3;--bg3:#ebebeb;--text:#1a1a1a;--text2:#666;--border:#e0e0e0;--accent:#2563eb;--accent-bg:#eff6ff;--success:#16a34a;--success-bg:#f0fdf4;--warn:#ca8a04;--warn-bg:#fefce8;--danger:#dc2626;--danger-bg:#fef2f2;--purple:#7c3aed;--purple-bg:#f3e8ff;--radius:12px}
-@media(prefers-color-scheme:dark){:root{--bg:#1e1e1e;--bg2:#141414;--bg3:#2a2a2a;--text:#f0f0f0;--text2:#aaa;--border:#333;--accent:#3b82f6;--accent-bg:#1e3a5f;--success:#22c55e;--success-bg:#052e16;--warn:#eab308;--warn-bg:#1c1400;--danger:#f87171;--danger-bg:#3b0000;--purple:#a78bfa;--purple-bg:#3b1f5e}}
+body{font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
+:root{
+  --bg:#faf6f0; --bg2:#f1e9dd; --bg3:#e8dcc8;
+  --card:#fffdfa; --border:#e2d4bd;
+  --text:#3d3226; --text2:#8a7a64;
+  --wood:#a47551; --wood-dark:#8a5e3c; --wood-bg:#f3e4d3;
+  --success:#6b8e4e; --success-bg:#eaf1e2;
+  --warn:#c08a3e; --warn-bg:#fbf0dc;
+  --info:#5b7c99; --info-bg:#e6eef3;
+  --danger:#b5563f; --danger-bg:#f8e7e1;
+  --radius:14px; --shadow:0 2px 10px rgba(61,50,38,.06);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#211b14; --bg2:#2b2319; --bg3:#352b1e;
+    --card:#2a2218; --border:#42362580;
+    --text:#ede5d8; --text2:#b3a48c;
+    --wood:#c89468; --wood-dark:#e0ad7d; --wood-bg:#3a2e1f;
+    --success:#8fb572; --success-bg:#2a3322;
+    --warn:#d9a85c; --warn-bg:#3a2f1c;
+    --info:#7fa3c2; --info-bg:#21303a;
+    --danger:#d97a63; --danger-bg:#3a2420;
+  }
+}
+body{background:var(--bg);color:var(--text)}
 
-#login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px}
-#login-screen .logo-big{font-size:24px;font-weight:600;color:var(--text)}
-#login-screen .logo-big span{color:var(--accent)}
-.partner-grid{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
-.partner-card{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:26px 30px;cursor:pointer;text-align:center;width:150px;transition:all .15s}
-.partner-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.08)}
-.partner-card .avatar{width:60px;height:60px;border-radius:50%;background:var(--accent-bg);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:22px;margin:0 auto 12px}
-.partner-card .name{font-size:15px;font-weight:500;color:var(--text)}
-#pin-box{display:none;flex-direction:column;align-items:center;gap:14px}
-#pin-box input{padding:12px 16px;border:1px solid var(--border);border-radius:10px;font-size:18px;text-align:center;width:160px;background:var(--bg2);color:var(--text);outline:none;letter-spacing:4px}
-#pin-box input:focus{border-color:var(--accent)}
+#login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:28px;background:radial-gradient(circle at 30% 20%, var(--wood-bg), var(--bg) 60%)}
+#login-screen .brand{display:flex;flex-direction:column;align-items:center;gap:6px}
+#login-screen .brand-icon{width:56px;height:56px;border-radius:16px;background:var(--wood);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:var(--shadow)}
+#login-screen .logo-big{font-size:23px;font-weight:600;color:var(--text);letter-spacing:.2px}
+#login-screen .logo-big span{color:var(--wood-dark)}
+#login-screen .tagline{font-size:13px;color:var(--text2)}
+.partner-grid{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.partner-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px 32px;cursor:pointer;text-align:center;width:150px;transition:all .2s;box-shadow:var(--shadow)}
+.partner-card:hover{border-color:var(--wood);transform:translateY(-3px);box-shadow:0 8px 20px rgba(164,117,81,.18)}
+.partner-card .avatar{width:62px;height:62px;border-radius:50%;background:var(--wood-bg);color:var(--wood-dark);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;margin:0 auto 14px}
+.partner-card .name{font-size:15px;font-weight:600;color:var(--text)}
+#pin-box{display:none;flex-direction:column;align-items:center;gap:16px}
+#pin-box .greet{font-size:15px;color:var(--text2)}
+#pin-box .greet b{color:var(--text)}
+#pin-box input{padding:14px 18px;border:1.5px solid var(--border);border-radius:12px;font-size:20px;text-align:center;width:170px;background:var(--card);color:var(--text);outline:none;letter-spacing:6px}
+#pin-box input:focus{border-color:var(--wood)}
 #pin-error{color:var(--danger);font-size:13px;display:none}
 #pin-back{font-size:13px;color:var(--text2);cursor:pointer;text-decoration:underline}
-#import-box{display:none;flex-direction:column;align-items:center;gap:10px;margin-top:10px}
 
 #app{display:none;height:100vh;overflow:hidden}
-#sidebar{width:230px;background:var(--bg);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
+#sidebar{width:235px;background:var(--card);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;transition:width .22s ease;position:relative}
+#sidebar.collapsed{width:64px}
+#sidebar.collapsed .label-text, #sidebar.collapsed .logo-text, #sidebar.collapsed .nav-section, #sidebar.collapsed .partner-row .pname, #sidebar.collapsed #current-user-box .who{display:none}
+#sidebar.collapsed .nav-item{justify-content:center;padding:11px}
+#sidebar.collapsed .logo{justify-content:center}
+#sidebar.collapsed #new-prospect-btn span{display:none}
+#sidebar.collapsed #new-prospect-btn{justify-content:center}
+
+.logo{padding:20px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+.logo-icon{width:34px;height:34px;border-radius:10px;background:var(--wood);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.logo-text{font-size:14.5px;font-weight:700;color:var(--text);white-space:nowrap}
+.logo-text span{color:var(--wood-dark)}
+
+#sidebar-toggle{position:absolute;top:18px;right:-13px;width:26px;height:26px;border-radius:50%;background:var(--wood);color:#fff;border:3px solid var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;z-index:10;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+#sidebar-toggle:hover{background:var(--wood-dark)}
+
+nav{padding:12px;flex:1;overflow-y:auto}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:11px;cursor:pointer;font-size:14px;color:var(--text2);transition:all .15s;border:none;background:none;width:100%;text-align:left;margin-bottom:3px;white-space:nowrap;overflow:hidden}
+.nav-item:hover{background:var(--bg2);color:var(--text)}
+.nav-item.active{background:var(--wood-bg);color:var(--wood-dark);font-weight:600}
+.nav-item i{font-size:18px;flex-shrink:0;width:18px}
+.nav-item .count-pill{margin-left:auto;background:var(--bg3);color:var(--text2);font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px}
+.nav-item.active .count-pill{background:var(--wood);color:#fff}
+.nav-section{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--text2);padding:16px 13px 6px;opacity:.65}
+
+.partner-row{padding:9px 13px;font-size:13px;color:var(--text2);display:flex;align-items:center;gap:8px;border-radius:9px}
+.partner-row.me{background:var(--success-bg);color:var(--success);font-weight:600}
+.dot{width:7px;height:7px;border-radius:50%;background:#bbab8e;flex-shrink:0}
+.dot.me{background:var(--success)}
+
+#current-user-box{padding:14px 16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+#current-user-box .uavatar{width:34px;height:34px;border-radius:50%;background:var(--wood-bg);color:var(--wood-dark);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+#current-user-box .who{font-size:13px;color:var(--text2);flex:1;white-space:nowrap;overflow:hidden}
+#current-user-box .who b{color:var(--text);display:block;font-size:13.5px}
+#logout-btn{background:none;border:none;color:var(--text2);cursor:pointer;font-size:15px;padding:6px;border-radius:8px;flex-shrink:0}
+#logout-btn:hover{background:var(--danger-bg);color:var(--danger)}
+
+#new-prospect-section{padding:12px 14px;border-top:1px solid var(--border)}
+#new-prospect-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:11px;border-radius:11px;background:var(--wood);color:#fff;border:none;cursor:pointer;font-size:13.5px;font-weight:600;transition:all .15s}
+#new-prospect-btn:hover{background:var(--wood-dark)}
+
 #main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
-.logo{padding:18px 16px;font-size:15px;font-weight:600;border-bottom:1px solid var(--border);color:var(--text)}
-.logo span{color:var(--accent)}
-nav{padding:10px;flex:1}
-.nav-item{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:9px;cursor:pointer;font-size:14px;color:var(--text2);transition:all .15s;border:none;background:none;width:100%;text-align:left}
-.nav-item:hover{background:var(--bg3);color:var(--text)}
-.nav-item.active{background:var(--accent-bg);color:var(--accent);font-weight:500}
-.nav-item i{font-size:17px;flex-shrink:0}
-.nav-section{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text2);padding:14px 12px 6px;opacity:.6}
-.partner-row{padding:9px 12px;font-size:13px;color:var(--text2);display:flex;align-items:center;gap:7px;border-radius:7px}
-.partner-row.me{background:var(--accent-bg);color:var(--accent);font-weight:500}
-.dot{width:8px;height:8px;border-radius:50%;background:#94a3b8;flex-shrink:0}
-.dot.me{background:#22c55e}
-#current-user-box{padding:12px 16px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px}
-#current-user-box .who{font-size:12.5px;color:var(--text2)}
-#current-user-box .who b{color:var(--text)}
-#logout-btn{background:none;border:none;color:var(--text2);cursor:pointer;font-size:14px;padding:5px}
-#logout-btn:hover{color:var(--danger)}
+.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:16px 26px;display:flex;align-items:center;gap:14px;flex-shrink:0}
+.topbar h1{font-size:18px;font-weight:700;color:var(--text);flex:1}
+.topbar .subtitle{font-size:12.5px;color:var(--text2);margin-top:1px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:10px;font-size:13.5px;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text);transition:all .15s;font-weight:600}
+.btn:hover{background:var(--bg2)}
+.btn-primary{background:var(--wood);color:#fff;border-color:var(--wood)}
+.btn-primary:hover{background:var(--wood-dark)}
+.btn-sm{padding:7px 12px;font-size:12.5px}
+.content{padding:26px;flex:1}
 
-.topbar{background:var(--bg);border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;gap:12px;flex-shrink:0}
-.topbar h1{font-size:17px;font-weight:600;color:var(--text);flex:1}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:9px;font-size:13.5px;cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--text);transition:all .15s;font-weight:500}
-.btn:hover{background:var(--bg3)}
-.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-.btn-primary:hover{opacity:.9}
-.btn-sm{padding:6px 11px;font-size:12.5px}
-.content{padding:22px;flex:1}
-
-.sync-indicator{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text2)}
+.sync-indicator{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);background:var(--success-bg);padding:6px 12px;border-radius:20px}
 .sync-indicator .pulse{width:7px;height:7px;border-radius:50%;background:var(--success);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
-.stat-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;position:relative;overflow:hidden}
-.stat-card .label{font-size:11.5px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
-.stat-card .value{font-size:26px;font-weight:600;color:var(--text)}
+.welcome-banner{background:linear-gradient(135deg, var(--wood-bg), var(--bg2));border-radius:18px;padding:24px 28px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid var(--border)}
+.welcome-banner h2{font-size:21px;font-weight:700;color:var(--text);margin-bottom:4px}
+.welcome-banner p{font-size:13.5px;color:var(--text2)}
+.welcome-banner .wave{font-size:34px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.stat-card .label{font-size:11.5px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;font-weight:600}
+.stat-card .value{font-size:28px;font-weight:700;color:var(--text)}
 .stat-card .sub{font-size:11.5px;color:var(--text2);margin-top:3px}
-.stat-card .icon-bg{position:absolute;top:14px;right:14px;font-size:22px;opacity:.15}
+.stat-card .icon-bg{position:absolute;top:16px;right:16px;font-size:24px;color:var(--wood);opacity:.18}
 
-.filters{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.filters input,.filters select{padding:8px 11px;border:1px solid var(--border);border-radius:8px;font-size:13.5px;background:var(--bg2);color:var(--text);outline:none}
-.filters input{flex:1;min-width:200px}
-.filters input:focus,.filters select:focus{border-color:var(--accent)}
+.filters{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:20px;display:flex;align-items:center;gap:11px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.filters input,.filters select{padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:13.5px;background:var(--bg);color:var(--text);outline:none}
+.filters input{flex:1;min-width:210px}
+.filters input:focus,.filters select:focus{border-color:var(--wood)}
 
-.table-card{background:var(--bg);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
+.table-card{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow)}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 thead{background:var(--bg2)}
-th{text-align:left;padding:12px 16px;font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border)}
-td{padding:12px 16px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle}
+th{text-align:left;padding:13px 18px;font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border)}
+td{padding:13px 18px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle}
 tr:last-child td{border-bottom:none}
 tr:hover td{background:var(--bg2)}
 
-.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11.5px;font-weight:500}
-.badge-pending{background:var(--warn-bg);color:var(--warn)}
-.badge-contacted{background:var(--accent-bg);color:var(--accent)}
-.badge-interested{background:var(--success-bg);color:var(--success)}
-.badge-closed{background:var(--bg3);color:var(--text2)}
-.badge-local{background:var(--purple-bg);color:var(--purple)}
-.badge-ecom{background:#fff7ed;color:#c2410c}
-@media(prefers-color-scheme:dark){.badge-ecom{background:#3b1a00;color:#fb923c}}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:20px;font-size:11.5px;font-weight:600}
+.badge-pendiente,.badge-pending{background:var(--warn-bg);color:var(--warn)}
+.badge-contactado,.badge-contacted{background:var(--info-bg);color:var(--info)}
+.badge-interesado,.badge-interested{background:var(--success-bg);color:var(--success)}
+.badge-cerrado,.badge-closed{background:var(--bg3);color:var(--text2)}
+.badge-local{background:var(--wood-bg);color:var(--wood-dark)}
+.badge-ecom{background:var(--info-bg);color:var(--info)}
 .type-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px}
-.dot-local{background:var(--purple)}.dot-ecom{background:#c2410c}
+.dot-local{background:var(--wood-dark)}.dot-ecom{background:var(--info)}
 
-select.status-quick{border:none;background:transparent;font-size:11.5px;font-weight:500;border-radius:20px;padding:4px 8px 4px 10px;cursor:pointer;outline:none;appearance:none;-webkit-appearance:none}
+select.status-quick{border:1px solid transparent;background:transparent;font-size:11.5px;font-weight:600;border-radius:20px;padding:5px 9px 5px 11px;cursor:pointer;outline:none;appearance:none;-webkit-appearance:none}
 select.status-quick.s-pendiente{background:var(--warn-bg);color:var(--warn)}
-select.status-quick.s-contactado{background:var(--accent-bg);color:var(--accent)}
+select.status-quick.s-contactado{background:var(--info-bg);color:var(--info)}
 select.status-quick.s-interesado{background:var(--success-bg);color:var(--success)}
 select.status-quick.s-cerrado{background:var(--bg3);color:var(--text2)}
 
-.action-btn{background:none;border:none;cursor:pointer;color:var(--text2);padding:5px;border-radius:6px;font-size:16px}
+.action-btn{background:none;border:none;cursor:pointer;color:var(--text2);padding:6px;border-radius:8px;font-size:16px}
 .action-btn:hover{background:var(--bg3);color:var(--text)}
 
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
-.modal{background:var(--bg);border-radius:16px;padding:26px;width:600px;max-width:95vw;max-height:90vh;overflow-y:auto;border:1px solid var(--border)}
-.modal h2{font-size:17px;font-weight:600;margin-bottom:20px;color:var(--text)}
-.form-section-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--accent);margin:18px 0 10px;padding-top:14px;border-top:1px solid var(--border)}
+.followup-list{display:flex;flex-direction:column;gap:12px}
+.followup-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);cursor:pointer;transition:all .15s}
+.followup-card:hover{border-color:var(--wood);transform:translateX(2px)}
+.followup-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:10px}
+.followup-name{font-size:15px;font-weight:700;color:var(--text)}
+.followup-meta{font-size:12px;color:var(--text2);margin-top:2px}
+.followup-comment{background:var(--bg2);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--text);line-height:1.55;border-left:3px solid var(--wood)}
+.followup-comment.empty{color:var(--text2);font-style:italic}
+.followup-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:11.5px;color:var(--text2)}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(61,50,38,.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:var(--card);border-radius:18px;padding:28px;width:600px;max-width:95vw;max-height:90vh;overflow-y:auto;border:1px solid var(--border)}
+.modal h2{font-size:18px;font-weight:700;margin-bottom:22px;color:var(--text)}
+.form-section-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--wood-dark);margin:20px 0 11px;padding-top:16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:6px}
 .form-section-title:first-of-type{margin-top:0;padding-top:0;border-top:none}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .form-group{display:flex;flex-direction:column;gap:5px}
 .form-group.full{grid-column:1/-1}
-.form-group label{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.4px}
-.form-group input,.form-group select,.form-group textarea{padding:9px 11px;border:1px solid var(--border);border-radius:8px;font-size:13.5px;background:var(--bg2);color:var(--text);outline:none;font-family:inherit}
-.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent)}
-.form-group textarea{resize:vertical;min-height:90px;line-height:1.5}
-.comments-textarea{min-height:110px!important;background:var(--accent-bg)!important;border-color:var(--accent)!important}
-.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
-.empty{text-align:center;padding:50px;color:var(--text2);font-size:13.5px}
-.empty i{font-size:36px;display:block;margin-bottom:10px;opacity:.4}
+.form-group label{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.4px}
+.form-group input,.form-group select,.form-group textarea{padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:13.5px;background:var(--bg);color:var(--text);outline:none;font-family:inherit}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--wood)}
+.form-group textarea{resize:vertical;min-height:90px;line-height:1.55}
+.comments-textarea{min-height:120px!important;background:var(--wood-bg)!important;border-color:var(--wood)!important}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}
+.empty{text-align:center;padding:55px;color:var(--text2);font-size:13.5px}
+.empty i{font-size:38px;display:block;margin-bottom:12px;opacity:.4;color:var(--wood)}
 
-#view-detail .detail-card{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:26px;max-width:720px}
-#view-detail .detail-header{display:flex;align-items:flex-start;gap:18px;margin-bottom:22px}
-#view-detail .avatar{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;flex-shrink:0}
-#view-detail .detail-meta{font-size:12.5px;color:var(--text2);margin-top:4px}
-#view-detail .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
-#view-detail .info-item label{font-size:10px;text-transform:uppercase;letter-spacing:.5px;font-weight:600;color:var(--text2);display:block;margin-bottom:3px}
+#view-detail .detail-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px;max-width:740px;box-shadow:var(--shadow)}
+#view-detail .detail-header{display:flex;align-items:flex-start;gap:18px;margin-bottom:24px}
+#view-detail .avatar{width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;flex-shrink:0}
+#view-detail .detail-meta{font-size:12.5px;color:var(--text2);margin-top:5px}
+#view-detail .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:18px}
+#view-detail .info-item label{font-size:10px;text-transform:uppercase;letter-spacing:.5px;font-weight:700;color:var(--text2);display:block;margin-bottom:3px}
 #view-detail .info-item span{font-size:13.5px;color:var(--text)}
-#view-detail .notes-box{background:var(--accent-bg);border-radius:10px;padding:16px;font-size:13.5px;color:var(--text);line-height:1.65;white-space:pre-wrap;border-left:3px solid var(--accent)}
-#view-detail .section-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text2);margin-bottom:9px;margin-top:18px;display:flex;align-items:center;gap:6px}
-.link-cell a{color:var(--accent);text-decoration:none;font-size:12.5px}
+#view-detail .notes-box{background:var(--wood-bg);border-radius:12px;padding:18px;font-size:13.5px;color:var(--text);line-height:1.7;white-space:pre-wrap;border-left:4px solid var(--wood)}
+#view-detail .section-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text2);margin-bottom:10px;margin-top:20px;display:flex;align-items:center;gap:6px}
+.link-cell a{color:var(--wood-dark);text-decoration:none;font-size:12.5px;font-weight:600}
 .link-cell a:hover{text-decoration:underline}
-.last-edit{font-size:11.5px;color:var(--text2);margin-top:16px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;gap:6px}
+.last-edit{font-size:11.5px;color:var(--text2);margin-top:18px;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;gap:6px}
 
-.toast{position:fixed;bottom:22px;right:22px;background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:13px 18px;font-size:13.5px;color:var(--text);box-shadow:0 6px 20px rgba(0,0,0,.15);z-index:200;display:none;align-items:center;gap:9px}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--card);border:1px solid var(--border);border-radius:13px;padding:14px 20px;font-size:13.5px;color:var(--text);box-shadow:0 8px 24px rgba(61,50,38,.18);z-index:200;display:none;align-items:center;gap:10px}
 .toast.show{display:flex}
-.toast i{color:var(--success);font-size:16px}
+.toast i{color:var(--success);font-size:17px}
 
-#loading-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:var(--text2);font-size:13.5px}
+#loading-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;color:var(--text2);font-size:13.5px;background:var(--bg)}
 
-.charts-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-bottom:16px}
-.chart-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
-.chart-card h3{font-size:13.5px;font-weight:600;margin-bottom:14px;color:var(--text);display:flex;align-items:center;gap:7px}
+.charts-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-bottom:18px}
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.chart-card h3{font-size:14px;font-weight:700;margin-bottom:16px;color:var(--text);display:flex;align-items:center;gap:8px}
 .chart-wrap{position:relative;height:260px}
-.owner-bars{display:flex;flex-direction:column;gap:10px}
-.owner-bar-row{display:flex;align-items:center;gap:10px}
-.owner-bar-row .name{font-size:13px;color:var(--text);width:65px;flex-shrink:0}
-.owner-bar-row .bar-bg{flex:1;background:var(--bg3);border-radius:6px;height:10px;overflow:hidden}
-.owner-bar-row .bar-fill{height:10px;border-radius:6px;background:var(--accent)}
-.owner-bar-row .n{font-size:13px;font-weight:600;color:var(--text);width:30px;text-align:right}
+.owner-bars{display:flex;flex-direction:column;gap:12px}
+.owner-bar-row{display:flex;align-items:center;gap:12px}
+.owner-bar-row .name{font-size:13px;color:var(--text);width:70px;flex-shrink:0;font-weight:600}
+.owner-bar-row .bar-bg{flex:1;background:var(--bg3);border-radius:7px;height:11px;overflow:hidden}
+.owner-bar-row .bar-fill{height:11px;border-radius:7px}
+.owner-bar-row .n{font-size:13px;font-weight:700;color:var(--text);width:30px;text-align:right}
 </style>
 </head>
 <body>
 
 <div id="loading-screen">
-  <i class="ti ti-loader" style="font-size:30px;animation:spin 1s linear infinite"></i>
-  <span>Conectando con la base de datos...</span>
+  <i class="ti ti-loader" style="font-size:32px;animation:spin 1s linear infinite;color:var(--wood)"></i>
+  <span>Preparando tu panel...</span>
 </div>
 
 <div id="login-screen" style="display:none">
-  <div class="logo-big">Alfombras <span>2026</span> · CRM</div>
+  <div class="brand">
+    <div class="brand-icon"><i class="ti ti-rug"></i></div>
+    <div class="logo-big">Alfombras <span>2026</span></div>
+    <div class="tagline">Panel de equipo</div>
+  </div>
   <div id="partner-select" class="partner-grid">
-    <div class="partner-card" onclick="selectPartner('London')">
-      <div class="avatar">LO</div>
-      <div class="name">London</div>
+    <div class="partner-card" onclick="selectPartner('Nico')">
+      <div class="avatar">NI</div>
+      <div class="name">Nico</div>
     </div>
     <div class="partner-card" onclick="selectPartner('Facundo')">
       <div class="avatar">FA</div>
@@ -174,47 +241,60 @@ select.status-quick.s-cerrado{background:var(--bg3);color:var(--text2)}
     </div>
   </div>
   <div id="pin-box">
-    <div style="font-size:14px;color:var(--text2)">Ingresá tu clave, <b id="pin-name" style="color:var(--text)"></b></div>
+    <div class="greet">Hola <b id="pin-name"></b>, ingresá tu clave</div>
     <input type="password" id="pin-input" maxlength="4" placeholder="••••" inputmode="numeric" onkeydown="if(event.key==='Enter')checkPin()">
     <div id="pin-error">Clave incorrecta, probá de nuevo</div>
     <button class="btn btn-primary" onclick="checkPin()">Entrar</button>
     <span id="pin-back" onclick="backToSelect()">Volver</span>
   </div>
-  <div id="import-box">
-    <span id="import-status" style="font-size:12px;color:var(--text2)"></span>
-  </div>
 </div>
 
 <div id="app">
   <div id="sidebar">
-    <div class="logo">Alfombras <span>2026</span> · CRM</div>
+    <button id="sidebar-toggle" onclick="toggleSidebar()" title="Colapsar menú"><i class="ti ti-dots" id="sidebar-toggle-icon"></i></button>
+    <div class="logo">
+      <div class="logo-icon"><i class="ti ti-rug"></i></div>
+      <div class="logo-text">Alfombras <span>2026</span></div>
+    </div>
     <nav>
       <div class="nav-section">Menú</div>
-      <button class="nav-item active" onclick="showView('prospectos')" id="nav-prospectos"><i class="ti ti-address-book"></i> Prospectos</button>
-      <button class="nav-item" onclick="showView('stats')" id="nav-stats"><i class="ti ti-chart-bar"></i> Resumen y gráficos</button>
+      <button class="nav-item active" onclick="showView('prospectos')" id="nav-prospectos"><i class="ti ti-address-book"></i><span class="label-text">Prospectos</span></button>
+      <button class="nav-item" onclick="showView('seguimiento')" id="nav-seguimiento"><i class="ti ti-history"></i><span class="label-text">Seguimiento</span><span class="count-pill" id="seguimiento-count">0</span></button>
+      <button class="nav-item" onclick="showView('stats')" id="nav-stats"><i class="ti ti-chart-bar"></i><span class="label-text">Resumen</span></button>
       <div class="nav-section">Equipo</div>
       <div id="team-list"></div>
     </nav>
     <div id="current-user-box">
-      <div class="who">Sesión: <b id="who-label"></b></div>
+      <div class="uavatar" id="user-avatar-mini"></div>
+      <div class="who">Conectado como<b id="who-label"></b></div>
       <button id="logout-btn" onclick="logout()" title="Cerrar sesión"><i class="ti ti-logout"></i></button>
     </div>
-    <div style="padding:12px 16px;border-top:1px solid var(--border)">
-      <button class="btn btn-sm btn-primary" style="width:100%" onclick="openModal()"><i class="ti ti-plus"></i> Nuevo prospecto</button>
+    <div id="new-prospect-section">
+      <button id="new-prospect-btn" onclick="openModal()"><i class="ti ti-plus"></i><span>Nuevo prospecto</span></button>
     </div>
   </div>
 
   <div id="main">
     <div id="view-prospectos" style="display:flex;flex-direction:column">
       <div class="topbar">
-        <h1>Directorio de prospectos</h1>
-        <span class="sync-indicator"><span class="pulse"></span>Sincronizado en vivo</span>
-        <button class="btn btn-sm" onclick="exportCSV()"><i class="ti ti-download"></i> Exportar CSV</button>
+        <div style="flex:1">
+          <h1>Directorio de prospectos</h1>
+          <div class="subtitle" id="prospectos-subtitle"></div>
+        </div>
+        <span class="sync-indicator"><span class="pulse"></span>En vivo</span>
+        <button class="btn btn-sm" onclick="exportCSV()"><i class="ti ti-download"></i> Exportar</button>
       </div>
       <div class="content">
+        <div class="welcome-banner" id="welcome-banner">
+          <div>
+            <h2 id="welcome-text">¡Bienvenido!</h2>
+            <p id="welcome-sub">Gestioná tus prospectos de alfombras en todo el país.</p>
+          </div>
+          <div class="wave">👋</div>
+        </div>
         <div class="stats" id="stats-row"></div>
         <div class="filters">
-          <i class="ti ti-search" style="color:var(--text2);font-size:16px"></i>
+          <i class="ti ti-search" style="color:var(--text2);font-size:17px"></i>
           <input type="text" id="search-input" placeholder="Buscar por nombre, ciudad, dirección..." oninput="renderTable()">
           <select id="filter-prov" onchange="renderTable()"><option value="">Todas las provincias</option></select>
           <select id="filter-type" onchange="renderTable()"><option value="">Todos los tipos</option><option value="local">Local físico</option><option value="ecommerce">E-commerce</option></select>
@@ -222,6 +302,16 @@ select.status-quick.s-cerrado{background:var(--bg3);color:var(--text2)}
         </div>
         <div class="table-card"><div id="table-container"></div></div>
       </div>
+    </div>
+
+    <div id="view-seguimiento" style="display:none;flex-direction:column">
+      <div class="topbar">
+        <div style="flex:1">
+          <h1>Seguimiento de clientes</h1>
+          <div class="subtitle">Negocios ya contactados, con el historial de cada conversación</div>
+        </div>
+      </div>
+      <div class="content" id="seguimiento-content"></div>
     </div>
 
     <div id="view-stats" style="display:none;flex-direction:column">
@@ -292,11 +382,11 @@ select.status-quick.s-cerrado{background:var(--bg3);color:var(--text2)}
         </select>
       </div>
       <div class="form-group"><label>Responsable</label>
-        <select id="f-owner"><option>London</option><option>Facundo</option><option>Yago</option></select>
+        <select id="f-owner"><option>Nico</option><option>Facundo</option><option>Yago</option></select>
       </div>
       <div class="form-group full">
-        <label><i class="ti ti-message-2" style="font-size:13px;vertical-align:-2px"></i> Comentarios</label>
-        <textarea id="f-notes" class="comments-textarea" placeholder="Escribí aquí el seguimiento: cuándo llamaste, qué te dijeron, próximos pasos, etc."></textarea>
+        <label><i class="ti ti-message-2" style="font-size:13px;vertical-align:-2px"></i> Comentarios / qué te dijo el cliente</label>
+        <textarea id="f-notes" class="comments-textarea" placeholder="Escribí aquí el seguimiento: cuándo llamaste, qué te respondió, próximos pasos, etc."></textarea>
       </div>
     </div>
 
@@ -314,11 +404,12 @@ const SUPABASE_URL = 'https://jorsmrrsizmfveqqerdp.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_-2Pysr0B8tGMbuvivfl2dw_vjcUbghx';
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const PARTNER_PINS = { London: '1111', Facundo: '2222', Yago: '3333' };
+const PARTNER_PINS = { Nico: '1111', Facundo: '2222', Yago: '3333' };
 let pendingPartner = null;
 let currentUser = null;
 let statusChart = null;
 let provChart = null;
+let sidebarCollapsed = false;
 
 function selectPartner(name) {
   pendingPartner = name;
@@ -349,20 +440,30 @@ function logout() {
   backToSelect();
 }
 
+function toggleSidebar() {
+  sidebarCollapsed = !sidebarCollapsed;
+  document.getElementById('sidebar').classList.toggle('collapsed', sidebarCollapsed);
+}
+
 function enterApp() {
   document.getElementById('login-screen').style.display = 'none';
   document.getElementById('app').style.display = 'flex';
   document.getElementById('who-label').textContent = currentUser;
+  document.getElementById('user-avatar-mini').textContent = currentUser.slice(0,2).toUpperCase();
   document.getElementById('f-owner').value = currentUser;
+  document.getElementById('welcome-text').textContent = `Bienvenido, ${currentUser}`;
+  const hour = new Date().getHours();
+  const greetTime = hour < 12 ? 'Buenos días' : hour < 19 ? 'Buenas tardes' : 'Buenas noches';
+  document.getElementById('welcome-sub').textContent = `${greetTime}. Acá tenés el estado completo de los prospectos de Alfombras 2026.`;
   renderTeamList();
   loadData();
   subscribeRealtime();
 }
 
 function renderTeamList() {
-  const partners = ['London','Facundo','Yago'];
+  const partners = ['Nico','Facundo','Yago'];
   document.getElementById('team-list').innerHTML = partners.map(p =>
-    `<div class="partner-row ${p===currentUser?'me':''}"><span class="dot ${p===currentUser?'me':''}"></span>${p}${p===currentUser?' (vos)':''}</div>`
+    `<div class="partner-row ${p===currentUser?'me':''}"><span class="dot ${p===currentUser?'me':''}"></span><span class="pname">${p}${p===currentUser?' (vos)':''}</span></div>`
   ).join('');
 }
 
@@ -377,7 +478,10 @@ async function loadData() {
   populateProvFilter();
   renderStats();
   renderTable();
-  if (document.getElementById('view-stats').style.display !== 'none') renderStatsView();
+  updateSeguimientoCount();
+  const activeView = ['prospectos','seguimiento','stats'].find(v => document.getElementById('view-'+v).style.display !== 'none');
+  if (activeView === 'stats') renderStatsView();
+  if (activeView === 'seguimiento') renderSeguimiento();
 }
 
 function subscribeRealtime() {
@@ -410,6 +514,11 @@ function populateProvFilter() {
   sel.value = cur;
 }
 
+function updateSeguimientoCount() {
+  const n = prospects.filter(p => p.status !== 'pendiente').length;
+  document.getElementById('seguimiento-count').textContent = n;
+}
+
 function renderStats() {
   const total = prospects.length;
   const locals = prospects.filter(p=>p.type==='local').length;
@@ -421,6 +530,7 @@ function renderStats() {
     <div class="stat-card"><i class="ti ti-shopping-cart icon-bg"></i><div class="label">E-commerce</div><div class="value">${ecoms}</div><div class="sub">ventas online</div></div>
     <div class="stat-card"><i class="ti ti-thumb-up icon-bg"></i><div class="label">Con interés</div><div class="value">${interested}</div><div class="sub">interesados o cerrados</div></div>
   `;
+  document.getElementById('prospectos-subtitle').textContent = `${total} negocios cargados en el directorio`;
 }
 
 function getFiltered() {
@@ -440,7 +550,7 @@ function getFiltered() {
 async function quickStatusChange(id, newStatus) {
   const { error } = await db.from('prospectos').update({ status: newStatus, last_modified_by: currentUser }).eq('id', id);
   if (error) { console.error(error); showToast('Error al actualizar estado'); return; }
-  showToast('Estado actualizado');
+  showToast(newStatus === 'pendiente' ? 'Vuelto a pendiente' : 'Pasó a Seguimiento');
   loadData();
 }
 
@@ -461,7 +571,7 @@ function renderTable() {
   container.innerHTML = `<table>
     <thead><tr><th>Nombre</th><th>Tipo</th><th>Provincia</th><th>Ciudad</th><th>Rubro</th><th>Estado</th><th>Resp.</th><th>Comentarios</th><th></th></tr></thead>
     <tbody>${data.map(p=>`<tr>
-      <td><span style="font-weight:500;cursor:pointer;color:var(--accent)" onclick="showDetail(${p.id})">${p.name}</span>${p.web?` <a href="${p.web}" target="_blank" style="color:var(--text2);font-size:11px" onclick="event.stopPropagation()"><i class="ti ti-external-link"></i></a>`:''}</td>
+      <td><span style="font-weight:600;cursor:pointer;color:var(--wood-dark)" onclick="showDetail(${p.id})">${p.name}</span>${p.web?` <a href="${p.web}" target="_blank" style="color:var(--text2);font-size:11px" onclick="event.stopPropagation()"><i class="ti ti-external-link"></i></a>`:''}</td>
       <td>${typeBadge(p.type)}</td>
       <td style="font-size:12.5px">${p.prov}</td>
       <td style="font-size:12.5px;color:var(--text2)">${p.city||'—'}</td>
@@ -477,25 +587,51 @@ function renderTable() {
   </table>`;
 }
 
+function renderSeguimiento() {
+  const data = prospects.filter(p => p.status !== 'pendiente').sort((a,b) => new Date(b.updated_at||b.created_at) - new Date(a.updated_at||a.created_at));
+  const container = document.getElementById('seguimiento-content');
+  if (!data.length) {
+    container.innerHTML = '<div class="empty"><i class="ti ti-history"></i>Todavía no marcaste ningún prospecto como contactado.<br>Cuando cambies el estado de un prospecto en el Directorio, va a aparecer acá con su seguimiento.</div>';
+    return;
+  }
+  const statusBadge = s => ({contactado:'<span class="badge badge-contactado"><i class="ti ti-phone"></i>Contactado</span>',interesado:'<span class="badge badge-interesado"><i class="ti ti-thumb-up"></i>Interesado</span>',cerrado:'<span class="badge badge-cerrado"><i class="ti ti-check"></i>Cerrado</span>'}[s]||s);
+  container.innerHTML = `<div class="followup-list">${data.map(p => `
+    <div class="followup-card" onclick="showDetail(${p.id})">
+      <div class="followup-top">
+        <div>
+          <div class="followup-name">${p.name}</div>
+          <div class="followup-meta">${p.prov}${p.city?' · '+p.city:''} · ${p.rubro||'Sin rubro'} · Responsable: ${p.owner||'—'}</div>
+        </div>
+        ${statusBadge(p.status)}
+      </div>
+      <div class="followup-comment ${p.notes ? '' : 'empty'}">${p.notes ? '<i class="ti ti-quote" style="margin-right:5px;color:var(--wood)"></i>'+p.notes : 'Todavía no se registró el detalle de la conversación. Hacé click para agregarlo.'}</div>
+      <div class="followup-footer">
+        <span>${p.phone ? '<i class="ti ti-phone" style="margin-right:4px"></i>'+p.phone : ''}</span>
+        <span>${p.last_modified_by ? 'Últ. actualización: '+p.last_modified_by+(p.updated_at ? ' · '+new Date(p.updated_at).toLocaleDateString('es-AR') : '') : ''}</span>
+      </div>
+    </div>
+  `).join('')}</div>`;
+}
+
 function showDetail(id) {
   const p = prospects.find(x=>x.id===id);
   if (!p) return;
   currentDetailId = id;
   document.getElementById('detail-title').textContent = p.name;
-  const colors = {local:['var(--purple-bg)','var(--purple)'],ecommerce:['#fff7ed','#c2410c']};
+  const colors = {local:['var(--wood-bg)','var(--wood-dark)'],ecommerce:['var(--info-bg)','var(--info)']};
   const [bg,fg] = colors[p.type]||['#f1f5f9','#475569'];
   const initials = p.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
-  const statusBadge = s => ({pendiente:'<span class="badge badge-pending"><i class="ti ti-clock"></i>Pendiente</span>',contactado:'<span class="badge badge-contacted"><i class="ti ti-phone"></i>Contactado</span>',interesado:'<span class="badge badge-interested"><i class="ti ti-thumb-up"></i>Interesado</span>',cerrado:'<span class="badge badge-closed"><i class="ti ti-check"></i>Cerrado</span>'}[s]||s);
-  const link = (url,label) => url?`<a href="${url}" target="_blank" style="color:var(--accent)">${label} <i class="ti ti-external-link" style="font-size:11px"></i></a>`:'<span style="color:var(--text2)">—</span>';
+  const statusBadge = s => ({pendiente:'<span class="badge badge-pendiente"><i class="ti ti-clock"></i>Pendiente</span>',contactado:'<span class="badge badge-contactado"><i class="ti ti-phone"></i>Contactado</span>',interesado:'<span class="badge badge-interesado"><i class="ti ti-thumb-up"></i>Interesado</span>',cerrado:'<span class="badge badge-cerrado"><i class="ti ti-check"></i>Cerrado</span>'}[s]||s);
+  const link = (url,label) => url?`<a href="${url}" target="_blank">${label} <i class="ti ti-external-link" style="font-size:11px"></i></a>`:'<span style="color:var(--text2)">—</span>';
   const lastEdit = p.last_modified_by ? `<div class="last-edit"><i class="ti ti-clock-edit"></i>Última modificación por <b>${p.last_modified_by}</b>${p.updated_at?' · '+new Date(p.updated_at).toLocaleString('es-AR'):''}</div>` : '';
   document.getElementById('detail-content').innerHTML = `
     <div class="detail-card">
       <div class="detail-header">
         <div class="avatar" style="background:${bg};color:${fg}">${initials}</div>
         <div>
-          <div style="font-size:18px;font-weight:600;color:var(--text)">${p.name}</div>
+          <div style="font-size:19px;font-weight:700;color:var(--text)">${p.name}</div>
           <div class="detail-meta">${p.type==='local'?'Local físico':'E-commerce'} · ${p.rubro||'Sin rubro'} · Resp: ${p.owner}</div>
-          <div style="margin-top:8px">${statusBadge(p.status)}</div>
+          <div style="margin-top:9px">${statusBadge(p.status)}</div>
         </div>
       </div>
       <div class="section-label"><i class="ti ti-map-pin"></i>Ubicación</div>
@@ -516,8 +652,8 @@ function showDetail(id) {
         <div class="info-item"><label>Facebook</label><span>${p.fb||'—'}</span></div>
         <div class="info-item link-cell"><label>MercadoLibre</label>${link(p.ml,'Ver tienda')}</div>
       </div>
-      <div class="section-label"><i class="ti ti-message-2"></i>Comentarios</div>
-      <div class="notes-box">${p.notes || 'Sin comentarios todavía. Hacé click en Editar para agregar el seguimiento.'}</div>
+      <div class="section-label"><i class="ti ti-message-2"></i>Comentarios y seguimiento</div>
+      <div class="notes-box">${p.notes || 'Sin comentarios todavía. Hacé click en Editar para agregar el seguimiento de la conversación.'}</div>
       ${lastEdit}
     </div>
   `;
@@ -570,14 +706,15 @@ async function deleteProspect(id) {
 }
 
 function showView(v) {
-  ['prospectos','stats','detail'].forEach(x=>{
+  ['prospectos','seguimiento','stats','detail'].forEach(x=>{
     const el = document.getElementById('view-'+x);
     el.style.display = x===v ? 'flex' : 'none';
   });
-  ['prospectos','stats'].forEach(x=>{
+  ['prospectos','seguimiento','stats'].forEach(x=>{
     document.getElementById('nav-'+x)?.classList.toggle('active',x===v);
   });
   if (v==='stats') renderStatsView();
+  if (v==='seguimiento') renderSeguimiento();
 }
 
 function renderStatsView() {
@@ -591,7 +728,7 @@ function renderStatsView() {
   });
   const topProv = Object.entries(byProv).sort((a,b)=>b[1]-a[1]).slice(0,10);
   const maxOwner = Math.max(...Object.values(byOwner), 1);
-  const ownerColors = {London:'#2563eb',Facundo:'#16a34a',Yago:'#ca8a04'};
+  const ownerColors = {Nico:'#a47551',Facundo:'#6b8e4e',Yago:'#c08a3e'};
 
   document.getElementById('stats-content').innerHTML = `
     <div class="charts-grid">
@@ -610,7 +747,7 @@ function renderStatsView() {
         ${Object.entries(byOwner).map(([owner,n])=>`
           <div class="owner-bar-row">
             <span class="name">${owner}</span>
-            <div class="bar-bg"><div class="bar-fill" style="width:${Math.round(n/maxOwner*100)}%;background:${ownerColors[owner]||'#888'}"></div></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${Math.round(n/maxOwner*100)}%;background:${ownerColors[owner]||'#a47551'}"></div></div>
             <span class="n">${n}</span>
           </div>
         `).join('') || '<div style="font-size:12px;color:var(--text2)">Sin datos todavía</div>'}
@@ -628,7 +765,7 @@ function renderStatsView() {
       labels: ['Pendiente','Contactado','Interesado','Cerrado'],
       datasets: [{
         data: [byStatus.pendiente, byStatus.contactado, byStatus.interesado, byStatus.cerrado],
-        backgroundColor: ['#ca8a04','#2563eb','#16a34a','#94a3b8'],
+        backgroundColor: ['#c08a3e','#5b7c99','#6b8e4e','#bbab8e'],
         borderWidth: 0
       }]
     },
@@ -642,8 +779,8 @@ function renderStatsView() {
       labels: topProv.map(x=>x[0]),
       datasets: [{
         data: topProv.map(x=>x[1]),
-        backgroundColor: '#2563eb',
-        borderRadius: 6
+        backgroundColor: '#a47551',
+        borderRadius: 7
       }]
     },
     options: {
