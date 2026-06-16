@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRM Alfombras 2026</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f5f5f3;color:#1a1a1a;min-height:100vh}
+:root{--bg:#fff;--bg2:#f5f5f3;--bg3:#ebebeb;--text:#1a1a1a;--text2:#666;--border:#e0e0e0;--accent:#2563eb;--accent-bg:#eff6ff;--success:#16a34a;--success-bg:#f0fdf4;--warn:#ca8a04;--warn-bg:#fefce8;--danger:#dc2626;--danger-bg:#fef2f2;--purple:#7c3aed;--purple-bg:#f3e8ff;--radius:12px}
+@media(prefers-color-scheme:dark){:root{--bg:#1e1e1e;--bg2:#141414;--bg3:#2a2a2a;--text:#f0f0f0;--text2:#aaa;--border:#333;--accent:#3b82f6;--accent-bg:#1e3a5f;--success:#22c55e;--success-bg:#052e16;--warn:#eab308;--warn-bg:#1c1400;--danger:#f87171;--danger-bg:#3b0000;--purple:#a78bfa;--purple-bg:#3b1f5e}}
+
+#login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px}
+#login-screen .logo-big{font-size:24px;font-weight:600;color:var(--text)}
+#login-screen .logo-big span{color:var(--accent)}
+.partner-grid{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.partner-card{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:26px 30px;cursor:pointer;text-align:center;width:150px;transition:all .15s}
+.partner-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.partner-card .avatar{width:60px;height:60px;border-radius:50%;background:var(--accent-bg);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:22px;margin:0 auto 12px}
+.partner-card .name{font-size:15px;font-weight:500;color:var(--text)}
+#pin-box{display:none;flex-direction:column;align-items:center;gap:14px}
+#pin-box input{padding:12px 16px;border:1px solid var(--border);border-radius:10px;font-size:18px;text-align:center;width:160px;background:var(--bg2);color:var(--text);outline:none;letter-spacing:4px}
+#pin-box input:focus{border-color:var(--accent)}
+#pin-error{color:var(--danger);font-size:13px;display:none}
+#pin-back{font-size:13px;color:var(--text2);cursor:pointer;text-decoration:underline}
+#import-box{display:none;flex-direction:column;align-items:center;gap:10px;margin-top:10px}
+
+#app{display:none;height:100vh;overflow:hidden}
+#sidebar{width:230px;background:var(--bg);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
+#main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.logo{padding:18px 16px;font-size:15px;font-weight:600;border-bottom:1px solid var(--border);color:var(--text)}
+.logo span{color:var(--accent)}
+nav{padding:10px;flex:1}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:9px;cursor:pointer;font-size:14px;color:var(--text2);transition:all .15s;border:none;background:none;width:100%;text-align:left}
+.nav-item:hover{background:var(--bg3);color:var(--text)}
+.nav-item.active{background:var(--accent-bg);color:var(--accent);font-weight:500}
+.nav-item i{font-size:17px;flex-shrink:0}
+.nav-section{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text2);padding:14px 12px 6px;opacity:.6}
+.partner-row{padding:9px 12px;font-size:13px;color:var(--text2);display:flex;align-items:center;gap:7px;border-radius:7px}
+.partner-row.me{background:var(--accent-bg);color:var(--accent);font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%;background:#94a3b8;flex-shrink:0}
+.dot.me{background:#22c55e}
+#current-user-box{padding:12px 16px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px}
+#current-user-box .who{font-size:12.5px;color:var(--text2)}
+#current-user-box .who b{color:var(--text)}
+#logout-btn{background:none;border:none;color:var(--text2);cursor:pointer;font-size:14px;padding:5px}
+#logout-btn:hover{color:var(--danger)}
+
+.topbar{background:var(--bg);border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.topbar h1{font-size:17px;font-weight:600;color:var(--text);flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:9px;font-size:13.5px;cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--text);transition:all .15s;font-weight:500}
+.btn:hover{background:var(--bg3)}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{opacity:.9}
+.btn-sm{padding:6px 11px;font-size:12.5px}
+.content{padding:22px;flex:1}
+
+.sync-indicator{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text2)}
+.sync-indicator .pulse{width:7px;height:7px;border-radius:50%;background:var(--success);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;position:relative;overflow:hidden}
+.stat-card .label{font-size:11.5px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.stat-card .value{font-size:26px;font-weight:600;color:var(--text)}
+.stat-card .sub{font-size:11.5px;color:var(--text2);margin-top:3px}
+.stat-card .icon-bg{position:absolute;top:14px;right:14px;font-size:22px;opacity:.15}
+
+.filters{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.filters input,.filters select{padding:8px 11px;border:1px solid var(--border);border-radius:8px;font-size:13.5px;background:var(--bg2);color:var(--text);outline:none}
+.filters input{flex:1;min-width:200px}
+.filters input:focus,.filters select:focus{border-color:var(--accent)}
+
+.table-card{background:var(--bg);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead{background:var(--bg2)}
+th{text-align:left;padding:12px 16px;font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border)}
+td{padding:12px 16px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg2)}
+
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11.5px;font-weight:500}
+.badge-pending{background:var(--warn-bg);color:var(--warn)}
+.badge-contacted{background:var(--accent-bg);color:var(--accent)}
+.badge-interested{background:var(--success-bg);color:var(--success)}
+.badge-closed{background:var(--bg3);color:var(--text2)}
+.badge-local{background:var(--purple-bg);color:var(--purple)}
+.badge-ecom{background:#fff7ed;color:#c2410c}
+@media(prefers-color-scheme:dark){.badge-ecom{background:#3b1a00;color:#fb923c}}
+.type-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px}
+.dot-local{background:var(--purple)}.dot-ecom{background:#c2410c}
+
+select.status-quick{border:none;background:transparent;font-size:11.5px;font-weight:500;border-radius:20px;padding:4px 8px 4px 10px;cursor:pointer;outline:none;appearance:none;-webkit-appearance:none}
+select.status-quick.s-pendiente{background:var(--warn-bg);color:var(--warn)}
+select.status-quick.s-contactado{background:var(--accent-bg);color:var(--accent)}
+select.status-quick.s-interesado{background:var(--success-bg);color:var(--success)}
+select.status-quick.s-cerrado{background:var(--bg3);color:var(--text2)}
+
+.action-btn{background:none;border:none;cursor:pointer;color:var(--text2);padding:5px;border-radius:6px;font-size:16px}
+.action-btn:hover{background:var(--bg3);color:var(--text)}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:var(--bg);border-radius:16px;padding:26px;width:600px;max-width:95vw;max-height:90vh;overflow-y:auto;border:1px solid var(--border)}
+.modal h2{font-size:17px;font-weight:600;margin-bottom:20px;color:var(--text)}
+.form-section-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--accent);margin:18px 0 10px;padding-top:14px;border-top:1px solid var(--border)}
+.form-section-title:first-of-type{margin-top:0;padding-top:0;border-top:none}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.4px}
+.form-group input,.form-group select,.form-group textarea{padding:9px 11px;border:1px solid var(--border);border-radius:8px;font-size:13.5px;background:var(--bg2);color:var(--text);outline:none;font-family:inherit}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group textarea{resize:vertical;min-height:90px;line-height:1.5}
+.comments-textarea{min-height:110px!important;background:var(--accent-bg)!important;border-color:var(--accent)!important}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.empty{text-align:center;padding:50px;color:var(--text2);font-size:13.5px}
+.empty i{font-size:36px;display:block;margin-bottom:10px;opacity:.4}
+
+#view-detail .detail-card{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:26px;max-width:720px}
+#view-detail .detail-header{display:flex;align-items:flex-start;gap:18px;margin-bottom:22px}
+#view-detail .avatar{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;flex-shrink:0}
+#view-detail .detail-meta{font-size:12.5px;color:var(--text2);margin-top:4px}
+#view-detail .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+#view-detail .info-item label{font-size:10px;text-transform:uppercase;letter-spacing:.5px;font-weight:600;color:var(--text2);display:block;margin-bottom:3px}
+#view-detail .info-item span{font-size:13.5px;color:var(--text)}
+#view-detail .notes-box{background:var(--accent-bg);border-radius:10px;padding:16px;font-size:13.5px;color:var(--text);line-height:1.65;white-space:pre-wrap;border-left:3px solid var(--accent)}
+#view-detail .section-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text2);margin-bottom:9px;margin-top:18px;display:flex;align-items:center;gap:6px}
+.link-cell a{color:var(--accent);text-decoration:none;font-size:12.5px}
+.link-cell a:hover{text-decoration:underline}
+.last-edit{font-size:11.5px;color:var(--text2);margin-top:16px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;gap:6px}
+
+.toast{position:fixed;bottom:22px;right:22px;background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:13px 18px;font-size:13.5px;color:var(--text);box-shadow:0 6px 20px rgba(0,0,0,.15);z-index:200;display:none;align-items:center;gap:9px}
+.toast.show{display:flex}
+.toast i{color:var(--success);font-size:16px}
+
+#loading-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:var(--text2);font-size:13.5px}
+
+.charts-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-bottom:16px}
+.chart-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.chart-card h3{font-size:13.5px;font-weight:600;margin-bottom:14px;color:var(--text);display:flex;align-items:center;gap:7px}
+.chart-wrap{position:relative;height:260px}
+.owner-bars{display:flex;flex-direction:column;gap:10px}
+.owner-bar-row{display:flex;align-items:center;gap:10px}
+.owner-bar-row .name{font-size:13px;color:var(--text);width:65px;flex-shrink:0}
+.owner-bar-row .bar-bg{flex:1;background:var(--bg3);border-radius:6px;height:10px;overflow:hidden}
+.owner-bar-row .bar-fill{height:10px;border-radius:6px;background:var(--accent)}
+.owner-bar-row .n{font-size:13px;font-weight:600;color:var(--text);width:30px;text-align:right}
+</style>
+</head>
+<body>
+
+<div id="loading-screen">
+  <i class="ti ti-loader" style="font-size:30px;animation:spin 1s linear infinite"></i>
+  <span>Conectando con la base de datos...</span>
+</div>
+
+<div id="login-screen" style="display:none">
+  <div class="logo-big">Alfombras <span>2026</span> · CRM</div>
+  <div id="partner-select" class="partner-grid">
+    <div class="partner-card" onclick="selectPartner('London')">
+      <div class="avatar">LO</div>
+      <div class="name">London</div>
+    </div>
+    <div class="partner-card" onclick="selectPartner('Facundo')">
+      <div class="avatar">FA</div>
+      <div class="name">Facundo</div>
+    </div>
+    <div class="partner-card" onclick="selectPartner('Yago')">
+      <div class="avatar">YA</div>
+      <div class="name">Yago</div>
+    </div>
+  </div>
+  <div id="pin-box">
+    <div style="font-size:14px;color:var(--text2)">Ingresá tu clave, <b id="pin-name" style="color:var(--text)"></b></div>
+    <input type="password" id="pin-input" maxlength="4" placeholder="••••" inputmode="numeric" onkeydown="if(event.key==='Enter')checkPin()">
+    <div id="pin-error">Clave incorrecta, probá de nuevo</div>
+    <button class="btn btn-primary" onclick="checkPin()">Entrar</button>
+    <span id="pin-back" onclick="backToSelect()">Volver</span>
+  </div>
+  <div id="import-box">
+    <span id="import-status" style="font-size:12px;color:var(--text2)"></span>
+  </div>
+</div>
+
+<div id="app">
+  <div id="sidebar">
+    <div class="logo">Alfombras <span>2026</span> · CRM</div>
+    <nav>
+      <div class="nav-section">Menú</div>
+      <button class="nav-item active" onclick="showView('prospectos')" id="nav-prospectos"><i class="ti ti-address-book"></i> Prospectos</button>
+      <button class="nav-item" onclick="showView('stats')" id="nav-stats"><i class="ti ti-chart-bar"></i> Resumen y gráficos</button>
+      <div class="nav-section">Equipo</div>
+      <div id="team-list"></div>
+    </nav>
+    <div id="current-user-box">
+      <div class="who">Sesión: <b id="who-label"></b></div>
+      <button id="logout-btn" onclick="logout()" title="Cerrar sesión"><i class="ti ti-logout"></i></button>
+    </div>
+    <div style="padding:12px 16px;border-top:1px solid var(--border)">
+      <button class="btn btn-sm btn-primary" style="width:100%" onclick="openModal()"><i class="ti ti-plus"></i> Nuevo prospecto</button>
+    </div>
+  </div>
+
+  <div id="main">
+    <div id="view-prospectos" style="display:flex;flex-direction:column">
+      <div class="topbar">
+        <h1>Directorio de prospectos</h1>
+        <span class="sync-indicator"><span class="pulse"></span>Sincronizado en vivo</span>
+        <button class="btn btn-sm" onclick="exportCSV()"><i class="ti ti-download"></i> Exportar CSV</button>
+      </div>
+      <div class="content">
+        <div class="stats" id="stats-row"></div>
+        <div class="filters">
+          <i class="ti ti-search" style="color:var(--text2);font-size:16px"></i>
+          <input type="text" id="search-input" placeholder="Buscar por nombre, ciudad, dirección..." oninput="renderTable()">
+          <select id="filter-prov" onchange="renderTable()"><option value="">Todas las provincias</option></select>
+          <select id="filter-type" onchange="renderTable()"><option value="">Todos los tipos</option><option value="local">Local físico</option><option value="ecommerce">E-commerce</option></select>
+          <select id="filter-status" onchange="renderTable()"><option value="">Todos los estados</option><option value="pendiente">Pendiente</option><option value="contactado">Contactado</option><option value="interesado">Interesado</option><option value="cerrado">Cerrado</option></select>
+        </div>
+        <div class="table-card"><div id="table-container"></div></div>
+      </div>
+    </div>
+
+    <div id="view-stats" style="display:none;flex-direction:column">
+      <div class="topbar"><h1>Resumen y gráficos</h1></div>
+      <div class="content" id="stats-content"></div>
+    </div>
+
+    <div id="view-detail" style="display:none;flex-direction:column">
+      <div class="topbar">
+        <button class="btn btn-sm" onclick="showView('prospectos')"><i class="ti ti-arrow-left"></i> Volver</button>
+        <h1 id="detail-title">Detalle</h1>
+        <button class="btn btn-sm" onclick="editCurrentDetail()"><i class="ti ti-edit"></i> Editar</button>
+        <button class="btn btn-sm" style="color:var(--danger);border-color:var(--danger)" onclick="deleteCurrentDetail()"><i class="ti ti-trash"></i></button>
+      </div>
+      <div class="content" id="detail-content"></div>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal-overlay" style="display:none" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h2 id="modal-title">Nuevo prospecto</h2>
+
+    <div class="form-section-title"><i class="ti ti-building-store"></i> Datos del negocio</div>
+    <div class="form-grid">
+      <div class="form-group full"><label>Nombre del negocio *</label><input id="f-name" placeholder="Ej: Deco Hogar San Martín"></div>
+      <div class="form-group"><label>Tipo *</label>
+        <select id="f-type"><option value="local">Local físico</option><option value="ecommerce">E-commerce</option></select>
+      </div>
+      <div class="form-group"><label>Rubro</label>
+        <select id="f-rubro">
+          <option value="">Seleccionar...</option>
+          <option>Decoración del hogar</option><option>Muebles y sillones</option><option>Alfombras</option>
+          <option>Textiles del hogar</option><option>Casa y jardín</option><option>Multi-rubro deco</option><option>Blanquería y cortinas</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Provincia *</label>
+        <select id="f-prov">
+          <option>Buenos Aires</option><option>CABA</option><option>Catamarca</option><option>Chaco</option>
+          <option>Chubut</option><option>Córdoba</option><option>Corrientes</option><option>Entre Ríos</option>
+          <option>Formosa</option><option>Jujuy</option><option>La Pampa</option><option>La Rioja</option>
+          <option>Mendoza</option><option>Misiones</option><option>Neuquén</option><option>Río Negro</option>
+          <option>Salta</option><option>San Juan</option><option>San Luis</option><option>Santa Cruz</option>
+          <option>Santa Fe</option><option>Santiago del Estero</option><option>Tierra del Fuego</option>
+          <option>Tucumán</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Ciudad</label><input id="f-city" placeholder="Ej: Rosario"></div>
+      <div class="form-group full"><label>Dirección</label><input id="f-address" placeholder="Ej: Av. Corrientes 1234"></div>
+    </div>
+
+    <div class="form-section-title"><i class="ti ti-phone"></i> Datos de contacto</div>
+    <div class="form-grid">
+      <div class="form-group"><label>Teléfono / WhatsApp</label><input id="f-phone" placeholder="Ej: +54 11 1234-5678"></div>
+      <div class="form-group"><label>Email</label><input id="f-email" placeholder="contacto@ejemplo.com"></div>
+      <div class="form-group"><label>Página web</label><input id="f-web" placeholder="https://..."></div>
+      <div class="form-group"><label>Instagram</label><input id="f-ig" placeholder="@usuario"></div>
+      <div class="form-group"><label>Facebook</label><input id="f-fb" placeholder="@pagina o link"></div>
+      <div class="form-group"><label>MercadoLibre</label><input id="f-ml" placeholder="Link de la tienda ML"></div>
+    </div>
+
+    <div class="form-section-title"><i class="ti ti-clipboard-check"></i> Seguimiento</div>
+    <div class="form-grid">
+      <div class="form-group"><label>Estado del contacto</label>
+        <select id="f-status">
+          <option value="pendiente">Pendiente</option><option value="contactado">Contactado</option>
+          <option value="interesado">Interesado</option><option value="cerrado">Cerrado</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Responsable</label>
+        <select id="f-owner"><option>London</option><option>Facundo</option><option>Yago</option></select>
+      </div>
+      <div class="form-group full">
+        <label><i class="ti ti-message-2" style="font-size:13px;vertical-align:-2px"></i> Comentarios</label>
+        <textarea id="f-notes" class="comments-textarea" placeholder="Escribí aquí el seguimiento: cuándo llamaste, qué te dijeron, próximos pasos, etc."></textarea>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveProspect()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="ti ti-circle-check"></i><span id="toast-text"></span></div>
+
+<script>
+const SUPABASE_URL = 'https://jorsmrrsizmfveqqerdp.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_-2Pysr0B8tGMbuvivfl2dw_vjcUbghx';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const PARTNER_PINS = { London: '1111', Facundo: '2222', Yago: '3333' };
+let pendingPartner = null;
+let currentUser = null;
+let statusChart = null;
+let provChart = null;
+
+function selectPartner(name) {
+  pendingPartner = name;
+  document.getElementById('partner-select').style.display = 'none';
+  document.getElementById('pin-box').style.display = 'flex';
+  document.getElementById('pin-name').textContent = name;
+  document.getElementById('pin-input').value = '';
+  document.getElementById('pin-error').style.display = 'none';
+  document.getElementById('pin-input').focus();
+}
+function backToSelect() {
+  document.getElementById('partner-select').style.display = 'flex';
+  document.getElementById('pin-box').style.display = 'none';
+}
+function checkPin() {
+  const val = document.getElementById('pin-input').value;
+  if (val === PARTNER_PINS[pendingPartner]) {
+    currentUser = pendingPartner;
+    enterApp();
+  } else {
+    document.getElementById('pin-error').style.display = 'block';
+  }
+}
+function logout() {
+  currentUser = null;
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  backToSelect();
+}
+
+function enterApp() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  document.getElementById('who-label').textContent = currentUser;
+  document.getElementById('f-owner').value = currentUser;
+  renderTeamList();
+  loadData();
+  subscribeRealtime();
+}
+
+function renderTeamList() {
+  const partners = ['London','Facundo','Yago'];
+  document.getElementById('team-list').innerHTML = partners.map(p =>
+    `<div class="partner-row ${p===currentUser?'me':''}"><span class="dot ${p===currentUser?'me':''}"></span>${p}${p===currentUser?' (vos)':''}</div>`
+  ).join('');
+}
+
+let prospects = [];
+let editingId = null;
+let currentDetailId = null;
+
+async function loadData() {
+  const { data, error } = await db.from('prospectos').select('*').order('created_at', { ascending: false });
+  if (error) { console.error(error); showToast('Error al cargar datos'); return; }
+  prospects = data || [];
+  populateProvFilter();
+  renderStats();
+  renderTable();
+  if (document.getElementById('view-stats').style.display !== 'none') renderStatsView();
+}
+
+function subscribeRealtime() {
+  db
+    .channel('prospectos-changes')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'prospectos' }, (payload) => {
+      loadData();
+      if (payload.eventType !== 'SELECT') {
+        const who = payload.new?.last_modified_by || payload.old?.last_modified_by;
+        if (who && who !== currentUser) {
+          showToast(`${who} actualizó un prospecto`);
+        }
+      }
+    })
+    .subscribe();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-text').textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+function populateProvFilter() {
+  const sel = document.getElementById('filter-prov');
+  const cur = sel.value;
+  const used = [...new Set(prospects.map(p=>p.prov))].sort();
+  sel.innerHTML = '<option value="">Todas las provincias</option>' + used.map(p=>`<option>${p}</option>`).join('');
+  sel.value = cur;
+}
+
+function renderStats() {
+  const total = prospects.length;
+  const locals = prospects.filter(p=>p.type==='local').length;
+  const ecoms = prospects.filter(p=>p.type==='ecommerce').length;
+  const interested = prospects.filter(p=>p.status==='interesado'||p.status==='cerrado').length;
+  document.getElementById('stats-row').innerHTML = `
+    <div class="stat-card"><i class="ti ti-address-book icon-bg"></i><div class="label">Total prospectos</div><div class="value">${total}</div><div class="sub">en todo el país</div></div>
+    <div class="stat-card"><i class="ti ti-building-store icon-bg"></i><div class="label">Locales físicos</div><div class="value">${locals}</div><div class="sub">tiendas con dirección</div></div>
+    <div class="stat-card"><i class="ti ti-shopping-cart icon-bg"></i><div class="label">E-commerce</div><div class="value">${ecoms}</div><div class="sub">ventas online</div></div>
+    <div class="stat-card"><i class="ti ti-thumb-up icon-bg"></i><div class="label">Con interés</div><div class="value">${interested}</div><div class="sub">interesados o cerrados</div></div>
+  `;
+}
+
+function getFiltered() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const prov = document.getElementById('filter-prov').value;
+  const type = document.getElementById('filter-type').value;
+  const status = document.getElementById('filter-status').value;
+  return prospects.filter(p => {
+    if (q && !`${p.name}${p.city}${p.address}${p.rubro}`.toLowerCase().includes(q)) return false;
+    if (prov && p.prov !== prov) return false;
+    if (type && p.type !== type) return false;
+    if (status && p.status !== status) return false;
+    return true;
+  });
+}
+
+async function quickStatusChange(id, newStatus) {
+  const { error } = await db.from('prospectos').update({ status: newStatus, last_modified_by: currentUser }).eq('id', id);
+  if (error) { console.error(error); showToast('Error al actualizar estado'); return; }
+  showToast('Estado actualizado');
+  loadData();
+}
+
+function renderTable() {
+  const data = getFiltered();
+  const container = document.getElementById('table-container');
+  if (!data.length) {
+    container.innerHTML = '<div class="empty"><i class="ti ti-inbox"></i>No hay prospectos que coincidan</div>';
+    return;
+  }
+  const typeBadge = t => t==='local'?'<span class="badge badge-local"><span class="type-dot dot-local"></span>Local</span>':'<span class="badge badge-ecom"><span class="type-dot dot-ecom"></span>E-com</span>';
+  const statusSelect = (id,cur) => `<select class="status-quick s-${cur}" onchange="quickStatusChange(${id},this.value)" onclick="event.stopPropagation()">
+    <option value="pendiente" ${cur==='pendiente'?'selected':''}>Pendiente</option>
+    <option value="contactado" ${cur==='contactado'?'selected':''}>Contactado</option>
+    <option value="interesado" ${cur==='interesado'?'selected':''}>Interesado</option>
+    <option value="cerrado" ${cur==='cerrado'?'selected':''}>Cerrado</option>
+  </select>`;
+  container.innerHTML = `<table>
+    <thead><tr><th>Nombre</th><th>Tipo</th><th>Provincia</th><th>Ciudad</th><th>Rubro</th><th>Estado</th><th>Resp.</th><th>Comentarios</th><th></th></tr></thead>
+    <tbody>${data.map(p=>`<tr>
+      <td><span style="font-weight:500;cursor:pointer;color:var(--accent)" onclick="showDetail(${p.id})">${p.name}</span>${p.web?` <a href="${p.web}" target="_blank" style="color:var(--text2);font-size:11px" onclick="event.stopPropagation()"><i class="ti ti-external-link"></i></a>`:''}</td>
+      <td>${typeBadge(p.type)}</td>
+      <td style="font-size:12.5px">${p.prov}</td>
+      <td style="font-size:12.5px;color:var(--text2)">${p.city||'—'}</td>
+      <td style="font-size:12.5px;color:var(--text2)">${p.rubro||'—'}</td>
+      <td>${statusSelect(p.id,p.status)}</td>
+      <td style="font-size:12.5px;color:var(--text2)">${p.owner||'—'}</td>
+      <td style="font-size:12px;color:var(--text2);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${(p.notes||'').replace(/"/g,'&quot;')}">${p.notes?'<i class="ti ti-message-2" style="font-size:12px;margin-right:3px"></i>'+p.notes:'—'}</td>
+      <td>
+        <button class="action-btn" onclick="openModal(${p.id})" title="Editar"><i class="ti ti-edit"></i></button>
+        <button class="action-btn" onclick="deleteProspect(${p.id})" title="Eliminar"><i class="ti ti-trash"></i></button>
+      </td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+function showDetail(id) {
+  const p = prospects.find(x=>x.id===id);
+  if (!p) return;
+  currentDetailId = id;
+  document.getElementById('detail-title').textContent = p.name;
+  const colors = {local:['var(--purple-bg)','var(--purple)'],ecommerce:['#fff7ed','#c2410c']};
+  const [bg,fg] = colors[p.type]||['#f1f5f9','#475569'];
+  const initials = p.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const statusBadge = s => ({pendiente:'<span class="badge badge-pending"><i class="ti ti-clock"></i>Pendiente</span>',contactado:'<span class="badge badge-contacted"><i class="ti ti-phone"></i>Contactado</span>',interesado:'<span class="badge badge-interested"><i class="ti ti-thumb-up"></i>Interesado</span>',cerrado:'<span class="badge badge-closed"><i class="ti ti-check"></i>Cerrado</span>'}[s]||s);
+  const link = (url,label) => url?`<a href="${url}" target="_blank" style="color:var(--accent)">${label} <i class="ti ti-external-link" style="font-size:11px"></i></a>`:'<span style="color:var(--text2)">—</span>';
+  const lastEdit = p.last_modified_by ? `<div class="last-edit"><i class="ti ti-clock-edit"></i>Última modificación por <b>${p.last_modified_by}</b>${p.updated_at?' · '+new Date(p.updated_at).toLocaleString('es-AR'):''}</div>` : '';
+  document.getElementById('detail-content').innerHTML = `
+    <div class="detail-card">
+      <div class="detail-header">
+        <div class="avatar" style="background:${bg};color:${fg}">${initials}</div>
+        <div>
+          <div style="font-size:18px;font-weight:600;color:var(--text)">${p.name}</div>
+          <div class="detail-meta">${p.type==='local'?'Local físico':'E-commerce'} · ${p.rubro||'Sin rubro'} · Resp: ${p.owner}</div>
+          <div style="margin-top:8px">${statusBadge(p.status)}</div>
+        </div>
+      </div>
+      <div class="section-label"><i class="ti ti-map-pin"></i>Ubicación</div>
+      <div class="info-grid">
+        <div class="info-item"><label>Provincia</label><span>${p.prov}</span></div>
+        <div class="info-item"><label>Ciudad</label><span>${p.city||'—'}</span></div>
+        <div class="info-item" style="grid-column:1/-1"><label>Dirección</label><span>${p.address||'—'}</span></div>
+      </div>
+      <div class="section-label"><i class="ti ti-phone"></i>Contacto</div>
+      <div class="info-grid">
+        <div class="info-item"><label>Teléfono</label><span>${p.phone||'—'}</span></div>
+        <div class="info-item"><label>Email</label><span>${p.email||'—'}</span></div>
+      </div>
+      <div class="section-label"><i class="ti ti-world"></i>Presencia digital</div>
+      <div class="info-grid">
+        <div class="info-item link-cell"><label>Sitio web</label>${link(p.web,'Ver web')}</div>
+        <div class="info-item"><label>Instagram</label><span>${p.ig||'—'}</span></div>
+        <div class="info-item"><label>Facebook</label><span>${p.fb||'—'}</span></div>
+        <div class="info-item link-cell"><label>MercadoLibre</label>${link(p.ml,'Ver tienda')}</div>
+      </div>
+      <div class="section-label"><i class="ti ti-message-2"></i>Comentarios</div>
+      <div class="notes-box">${p.notes || 'Sin comentarios todavía. Hacé click en Editar para agregar el seguimiento.'}</div>
+      ${lastEdit}
+    </div>
+  `;
+  showView('detail');
+}
+
+function editCurrentDetail() { openModal(currentDetailId); }
+function deleteCurrentDetail() { deleteProspect(currentDetailId); showView('prospectos'); }
+
+function openModal(id=null) {
+  editingId = id;
+  const fields = ['name','type','prov','city','address','phone','email','web','ig','fb','ml','rubro','status','owner','notes'];
+  const p = id ? prospects.find(x=>x.id===id) : null;
+  document.getElementById('modal-title').textContent = p ? `Editar: ${p.name}` : 'Nuevo prospecto';
+  fields.forEach(f => {
+    const el = document.getElementById('f-'+f);
+    if (el) el.value = p ? (p[f]||'') : (f==='status'?'pendiente':f==='owner'?currentUser:'');
+  });
+  document.getElementById('modal').style.display = 'flex';
+}
+
+function closeModal() { document.getElementById('modal').style.display = 'none'; editingId = null; }
+
+async function saveProspect() {
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) { alert('El nombre es obligatorio'); return; }
+  const fields = ['name','type','prov','city','address','phone','email','web','ig','fb','ml','rubro','status','owner','notes'];
+  const data = {};
+  fields.forEach(f => { data[f] = document.getElementById('f-'+f).value.trim(); });
+  data.last_modified_by = currentUser;
+
+  let error;
+  if (editingId) {
+    ({ error } = await db.from('prospectos').update(data).eq('id', editingId));
+  } else {
+    ({ error } = await db.from('prospectos').insert([data]));
+  }
+  if (error) { console.error(error); showToast('Error al guardar'); return; }
+  closeModal();
+  showToast('Guardado correctamente');
+  loadData();
+}
+
+async function deleteProspect(id) {
+  if (!confirm('¿Eliminar este prospecto?')) return;
+  const { error } = await db.from('prospectos').delete().eq('id', id);
+  if (error) { console.error(error); showToast('Error al eliminar'); return; }
+  showToast('Prospecto eliminado');
+  loadData();
+}
+
+function showView(v) {
+  ['prospectos','stats','detail'].forEach(x=>{
+    const el = document.getElementById('view-'+x);
+    el.style.display = x===v ? 'flex' : 'none';
+  });
+  ['prospectos','stats'].forEach(x=>{
+    document.getElementById('nav-'+x)?.classList.toggle('active',x===v);
+  });
+  if (v==='stats') renderStatsView();
+}
+
+function renderStatsView() {
+  const byStatus = {pendiente:0,contactado:0,interesado:0,cerrado:0};
+  const byProv = {};
+  const byOwner = {};
+  prospects.forEach(p=>{
+    byStatus[p.status]=(byStatus[p.status]||0)+1;
+    byProv[p.prov]=(byProv[p.prov]||0)+1;
+    if (p.owner) byOwner[p.owner]=(byOwner[p.owner]||0)+1;
+  });
+  const topProv = Object.entries(byProv).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const maxOwner = Math.max(...Object.values(byOwner), 1);
+  const ownerColors = {London:'#2563eb',Facundo:'#16a34a',Yago:'#ca8a04'};
+
+  document.getElementById('stats-content').innerHTML = `
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3><i class="ti ti-map-2"></i> Top 10 provincias con más prospectos</h3>
+        <div class="chart-wrap"><canvas id="provChartCanvas"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3><i class="ti ti-chart-pie"></i> Estado de contacto</h3>
+        <div class="chart-wrap"><canvas id="statusChartCanvas"></canvas></div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3><i class="ti ti-users"></i> Prospectos gestionados por socio</h3>
+      <div class="owner-bars">
+        ${Object.entries(byOwner).map(([owner,n])=>`
+          <div class="owner-bar-row">
+            <span class="name">${owner}</span>
+            <div class="bar-bg"><div class="bar-fill" style="width:${Math.round(n/maxOwner*100)}%;background:${ownerColors[owner]||'#888'}"></div></div>
+            <span class="n">${n}</span>
+          </div>
+        `).join('') || '<div style="font-size:12px;color:var(--text2)">Sin datos todavía</div>'}
+      </div>
+    </div>
+  `;
+
+  if (statusChart) statusChart.destroy();
+  if (provChart) provChart.destroy();
+
+  const ctx1 = document.getElementById('statusChartCanvas');
+  statusChart = new Chart(ctx1, {
+    type: 'doughnut',
+    data: {
+      labels: ['Pendiente','Contactado','Interesado','Cerrado'],
+      datasets: [{
+        data: [byStatus.pendiente, byStatus.contactado, byStatus.interesado, byStatus.cerrado],
+        backgroundColor: ['#ca8a04','#2563eb','#16a34a','#94a3b8'],
+        borderWidth: 0
+      }]
+    },
+    options: { plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 12 } } } }, cutout: '60%' }
+  });
+
+  const ctx2 = document.getElementById('provChartCanvas');
+  provChart = new Chart(ctx2, {
+    type: 'bar',
+    data: {
+      labels: topProv.map(x=>x[0]),
+      datasets: [{
+        data: topProv.map(x=>x[1]),
+        backgroundColor: '#2563eb',
+        borderRadius: 6
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      plugins: { legend: { display: false } },
+      scales: { x: { beginAtZero: true, ticks: { precision: 0 } } }
+    }
+  });
+}
+
+function exportCSV() {
+  const headers = ['Nombre','Tipo','Provincia','Ciudad','Dirección','Teléfono','Email','Web','Instagram','Facebook','MercadoLibre','Rubro','Estado','Responsable','Comentarios','Última modificación por'];
+  const rows = prospects.map(p=>[p.name,p.type,p.prov,p.city,p.address,p.phone,p.email,p.web,p.ig,p.fb,p.ml,p.rubro,p.status,p.owner,p.notes,p.last_modified_by].map(v=>`"${(v||'').toString().replace(/"/g,'""')}"`));
+  const csv = [headers.join(','),...rows.map(r=>r.join(','))].join('\n');
+  const blob = new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'prospectos_alfombras2026.csv'; a.click();
+}
+
+const style = document.createElement('style');
+style.textContent = '@keyframes spin{to{transform:rotate(360deg)}}';
+document.head.appendChild(style);
+
+async function init() {
+  const { error } = await db.from('prospectos').select('id').limit(1);
+  document.getElementById('loading-screen').style.display = 'none';
+  if (error) {
+    document.getElementById('loading-screen').style.display = 'flex';
+    document.getElementById('loading-screen').innerHTML = `<i class="ti ti-alert-triangle" style="font-size:28px;color:var(--danger)"></i><span style="max-width:400px;text-align:center">No se pudo conectar a la base de datos. Verificá que la tabla "prospectos" exista en Supabase.</span>`;
+    return;
+  }
+  document.getElementById('login-screen').style.display = 'flex';
+  backToSelect();
+}
+init();
+</script>
+</body>
+</html>
