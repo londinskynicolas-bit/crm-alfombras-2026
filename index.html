@@ -11,25 +11,25 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
 :root{
-  --bg:#faf6f0; --bg2:#f1e9dd; --bg3:#e8dcc8;
-  --card:#fffdfa; --border:#e2d4bd;
-  --text:#3d3226; --text2:#8a7a64;
-  --wood:#a47551; --wood-dark:#8a5e3c; --wood-bg:#f3e4d3;
-  --success:#6b8e4e; --success-bg:#eaf1e2;
-  --warn:#c08a3e; --warn-bg:#fbf0dc;
-  --info:#5b7c99; --info-bg:#e6eef3;
+  --bg:#fbfaf8; --bg2:#f4f1ec; --bg3:#ece6dc;
+  --card:#ffffff; --border:#e6e0d4;
+  --text:#2e2a24; --text2:#8d8472;
+  --wood:#b08d68; --wood-dark:#8f6f4f; --wood-bg:#f5efe4;
+  --success:#6b8e4e; --success-bg:#eef3e7;
+  --warn:#c2964f; --warn-bg:#faf2e3;
+  --info:#6b8aa3; --info-bg:#ebf1f5;
   --danger:#b5563f; --danger-bg:#f8e7e1;
-  --radius:14px; --shadow:0 2px 10px rgba(61,50,38,.06);
+  --radius:14px; --shadow:0 2px 10px rgba(46,42,36,.05);
 }
 @media(prefers-color-scheme:dark){
   :root{
-    --bg:#211b14; --bg2:#2b2319; --bg3:#352b1e;
-    --card:#2a2218; --border:#42362580;
-    --text:#ede5d8; --text2:#b3a48c;
-    --wood:#c89468; --wood-dark:#e0ad7d; --wood-bg:#3a2e1f;
+    --bg:#1c1a17; --bg2:#252220; --bg3:#2f2b26;
+    --card:#242220; --border:#3b372f;
+    --text:#ede9e2; --text2:#aca48f;
+    --wood:#c8a47a; --wood-dark:#dab78a; --wood-bg:#332a20;
     --success:#8fb572; --success-bg:#2a3322;
-    --warn:#d9a85c; --warn-bg:#3a2f1c;
-    --info:#7fa3c2; --info-bg:#21303a;
+    --warn:#d9b06a; --warn-bg:#352c1e;
+    --info:#8aa9c0; --info-bg:#212c33;
     --danger:#d97a63; --danger-bg:#3a2420;
   }
 }
@@ -43,7 +43,7 @@ body{background:var(--bg);color:var(--text)}
 #login-screen .tagline{font-size:13px;color:var(--text2)}
 .partner-grid{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
 .partner-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px 32px;cursor:pointer;text-align:center;width:150px;transition:all .2s;box-shadow:var(--shadow)}
-.partner-card:hover{border-color:var(--wood);transform:translateY(-3px);box-shadow:0 8px 20px rgba(164,117,81,.18)}
+.partner-card:hover{border-color:var(--wood);transform:translateY(-3px);box-shadow:0 8px 20px rgba(176,141,104,.18)}
 .partner-card .avatar{width:62px;height:62px;border-radius:50%;background:var(--wood-bg);color:var(--wood-dark);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;margin:0 auto 14px}
 .partner-card .name{font-size:15px;font-weight:600;color:var(--text)}
 #pin-box{display:none;flex-direction:column;align-items:center;gap:16px}
@@ -156,16 +156,24 @@ select.status-quick.s-cerrado{background:var(--bg3);color:var(--text2)}
 .action-btn:hover{background:var(--bg3);color:var(--text)}
 
 .followup-list{display:flex;flex-direction:column;gap:12px}
-.followup-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);cursor:pointer;transition:all .15s}
-.followup-card:hover{border-color:var(--wood);transform:translateX(2px)}
-.followup-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:10px}
-.followup-name{font-size:15px;font-weight:700;color:var(--text)}
-.followup-meta{font-size:12px;color:var(--text2);margin-top:2px}
-.followup-comment{background:var(--bg2);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--text);line-height:1.55;border-left:3px solid var(--wood)}
+.followup-columns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;align-items:start}
+.followup-col{display:flex;flex-direction:column;gap:12px}
+.followup-col-header{display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:12px;font-size:13.5px;font-weight:700;margin-bottom:2px}
+.followup-col-header.h-contactado{background:var(--info-bg);color:var(--info)}
+.followup-col-header.h-interesado{background:var(--success-bg);color:var(--success)}
+.followup-col-header.h-cerrado{background:var(--bg3);color:var(--text2)}
+.followup-col-header .count{margin-left:auto;background:rgba(0,0,0,.08);padding:2px 9px;border-radius:10px;font-size:12px}
+.followup-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);cursor:pointer;transition:all .15s}
+.followup-card:hover{border-color:var(--wood);transform:translateY(-2px)}
+.followup-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:9px}
+.followup-name{font-size:14.5px;font-weight:700;color:var(--text)}
+.followup-meta{font-size:11.5px;color:var(--text2);margin-top:2px}
+.followup-comment{background:var(--bg2);border-radius:9px;padding:11px 13px;font-size:12.5px;color:var(--text);line-height:1.5;border-left:3px solid var(--wood)}
 .followup-comment.empty{color:var(--text2);font-style:italic}
-.followup-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:11.5px;color:var(--text2)}
+.followup-footer{display:flex;align-items:center;justify-content:space-between;margin-top:9px;font-size:11px;color:var(--text2)}
+.followup-empty-col{text-align:center;padding:30px 14px;color:var(--text2);font-size:12.5px;border:1.5px dashed var(--border);border-radius:12px}
 
-.modal-overlay{position:fixed;inset:0;background:rgba(61,50,38,.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-overlay{position:fixed;inset:0;background:rgba(46,42,36,.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
 .modal{background:var(--card);border-radius:18px;padding:28px;width:600px;max-width:95vw;max-height:90vh;overflow-y:auto;border:1px solid var(--border)}
 .modal h2{font-size:18px;font-weight:700;margin-bottom:22px;color:var(--text)}
 .form-section-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--wood-dark);margin:20px 0 11px;padding-top:16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:6px}
@@ -195,7 +203,7 @@ select.status-quick.s-cerrado{background:var(--bg3);color:var(--text2)}
 .link-cell a:hover{text-decoration:underline}
 .last-edit{font-size:11.5px;color:var(--text2);margin-top:18px;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;gap:6px}
 
-.toast{position:fixed;bottom:24px;right:24px;background:var(--card);border:1px solid var(--border);border-radius:13px;padding:14px 20px;font-size:13.5px;color:var(--text);box-shadow:0 8px 24px rgba(61,50,38,.18);z-index:200;display:none;align-items:center;gap:10px}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--card);border:1px solid var(--border);border-radius:13px;padding:14px 20px;font-size:13.5px;color:var(--text);box-shadow:0 8px 24px rgba(46,42,36,.15);z-index:200;display:none;align-items:center;gap:10px}
 .toast.show{display:flex}
 .toast i{color:var(--success);font-size:17px}
 
@@ -308,7 +316,7 @@ select.status-quick.s-cerrado{background:var(--bg3);color:var(--text2)}
       <div class="topbar">
         <div style="flex:1">
           <h1>Seguimiento de clientes</h1>
-          <div class="subtitle">Negocios ya contactados, con el historial de cada conversación</div>
+          <div class="subtitle">Negocios ya contactados, organizados por estado</div>
         </div>
       </div>
       <div class="content" id="seguimiento-content"></div>
@@ -588,29 +596,39 @@ function renderTable() {
 }
 
 function renderSeguimiento() {
-  const data = prospects.filter(p => p.status !== 'pendiente').sort((a,b) => new Date(b.updated_at||b.created_at) - new Date(a.updated_at||a.created_at));
+  const all = prospects.filter(p => p.status !== 'pendiente');
   const container = document.getElementById('seguimiento-content');
-  if (!data.length) {
+  if (!all.length) {
     container.innerHTML = '<div class="empty"><i class="ti ti-history"></i>Todavía no marcaste ningún prospecto como contactado.<br>Cuando cambies el estado de un prospecto en el Directorio, va a aparecer acá con su seguimiento.</div>';
     return;
   }
-  const statusBadge = s => ({contactado:'<span class="badge badge-contactado"><i class="ti ti-phone"></i>Contactado</span>',interesado:'<span class="badge badge-interesado"><i class="ti ti-thumb-up"></i>Interesado</span>',cerrado:'<span class="badge badge-cerrado"><i class="ti ti-check"></i>Cerrado</span>'}[s]||s);
-  container.innerHTML = `<div class="followup-list">${data.map(p => `
+  const cols = [
+    { key: 'contactado', label: 'Contactado', icon: 'ti-phone', cls: 'h-contactado' },
+    { key: 'interesado', label: 'Interesado', icon: 'ti-thumb-up', cls: 'h-interesado' },
+    { key: 'cerrado', label: 'Cerrado', icon: 'ti-check', cls: 'h-cerrado' }
+  ];
+  const cardHtml = p => `
     <div class="followup-card" onclick="showDetail(${p.id})">
       <div class="followup-top">
         <div>
           <div class="followup-name">${p.name}</div>
-          <div class="followup-meta">${p.prov}${p.city?' · '+p.city:''} · ${p.rubro||'Sin rubro'} · Responsable: ${p.owner||'—'}</div>
+          <div class="followup-meta">${p.prov}${p.city?' · '+p.city:''}</div>
+          <div class="followup-meta">${p.rubro||'Sin rubro'} · Resp: ${p.owner||'—'}</div>
         </div>
-        ${statusBadge(p.status)}
       </div>
-      <div class="followup-comment ${p.notes ? '' : 'empty'}">${p.notes ? '<i class="ti ti-quote" style="margin-right:5px;color:var(--wood)"></i>'+p.notes : 'Todavía no se registró el detalle de la conversación. Hacé click para agregarlo.'}</div>
+      <div class="followup-comment ${p.notes ? '' : 'empty'}">${p.notes ? '<i class="ti ti-quote" style="margin-right:5px;color:var(--wood)"></i>'+p.notes : 'Sin detalle de la conversación todavía. Click para agregarlo.'}</div>
       <div class="followup-footer">
         <span>${p.phone ? '<i class="ti ti-phone" style="margin-right:4px"></i>'+p.phone : ''}</span>
-        <span>${p.last_modified_by ? 'Últ. actualización: '+p.last_modified_by+(p.updated_at ? ' · '+new Date(p.updated_at).toLocaleDateString('es-AR') : '') : ''}</span>
+        <span>${p.last_modified_by ? p.last_modified_by+(p.updated_at ? ' · '+new Date(p.updated_at).toLocaleDateString('es-AR') : '') : ''}</span>
       </div>
-    </div>
-  `).join('')}</div>`;
+    </div>`;
+  container.innerHTML = `<div class="followup-columns">${cols.map(c => {
+    const items = all.filter(p => p.status === c.key).sort((a,b) => new Date(b.updated_at||b.created_at) - new Date(a.updated_at||a.created_at));
+    return `<div class="followup-col">
+      <div class="followup-col-header ${c.cls}"><i class="ti ${c.icon}"></i>${c.label}<span class="count">${items.length}</span></div>
+      ${items.length ? items.map(cardHtml).join('') : '<div class="followup-empty-col">Sin prospectos en este estado</div>'}
+    </div>`;
+  }).join('')}</div>`;
 }
 
 function showDetail(id) {
@@ -728,7 +746,7 @@ function renderStatsView() {
   });
   const topProv = Object.entries(byProv).sort((a,b)=>b[1]-a[1]).slice(0,10);
   const maxOwner = Math.max(...Object.values(byOwner), 1);
-  const ownerColors = {Nico:'#a47551',Facundo:'#6b8e4e',Yago:'#c08a3e'};
+  const ownerColors = {Nico:'#b08d68',Facundo:'#6b8e4e',Yago:'#c2964f'};
 
   document.getElementById('stats-content').innerHTML = `
     <div class="charts-grid">
@@ -747,7 +765,7 @@ function renderStatsView() {
         ${Object.entries(byOwner).map(([owner,n])=>`
           <div class="owner-bar-row">
             <span class="name">${owner}</span>
-            <div class="bar-bg"><div class="bar-fill" style="width:${Math.round(n/maxOwner*100)}%;background:${ownerColors[owner]||'#a47551'}"></div></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${Math.round(n/maxOwner*100)}%;background:${ownerColors[owner]||'#b08d68'}"></div></div>
             <span class="n">${n}</span>
           </div>
         `).join('') || '<div style="font-size:12px;color:var(--text2)">Sin datos todavía</div>'}
@@ -765,7 +783,7 @@ function renderStatsView() {
       labels: ['Pendiente','Contactado','Interesado','Cerrado'],
       datasets: [{
         data: [byStatus.pendiente, byStatus.contactado, byStatus.interesado, byStatus.cerrado],
-        backgroundColor: ['#c08a3e','#5b7c99','#6b8e4e','#bbab8e'],
+        backgroundColor: ['#c2964f','#6b8aa3','#6b8e4e','#bbab8e'],
         borderWidth: 0
       }]
     },
@@ -779,7 +797,7 @@ function renderStatsView() {
       labels: topProv.map(x=>x[0]),
       datasets: [{
         data: topProv.map(x=>x[1]),
-        backgroundColor: '#a47551',
+        backgroundColor: '#b08d68',
         borderRadius: 7
       }]
     },
